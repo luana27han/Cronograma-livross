@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EN-CHIN Reading Log — Meu Cronograma de Leitura</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Inter e Cinzel (toque vampiresco sutil nos títulos do modo Dark Blood) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS DE TEMA DUPLO: FOFO PASTEL (ENCHIN CUTE) & VAMPIRESCO (DARK BLOOD)
+       ========================================================================== */
+    :root,
+    [data-theme="cute"] {
+      --bg-gradient: linear-gradient(135deg, #fdf6f9 0%, #f4faf6 100%);
+      --surface: #ffffff;
+      --surface-alt: #fdf9fb;
+      --surface-soft: #f7fbf8;
+      --accent-primary: #d97b9c;
+      --accent-primary-hover: #c96a8c;
+      --accent-primary-soft: #f8d7e3;
+      --accent-primary-text: #9c4766;
+      --accent-secondary: #6ea889;
+      --accent-secondary-hover: #5e9678;
+      --accent-secondary-soft: #d9eee2;
+      --accent-secondary-text: #3d6e54;
+      --text-main: #3a3238;
+      --text-muted: #786b73;
+      --border-color: #ecdde3;
+      --border-dashed: #6ea889;
+      --progress-track: #f2e8ec;
+      --progress-fill: linear-gradient(90deg, #d97b9c, #6ea889);
+      --input-bg: #ffffff;
+      --shadow-card: 0 6px 18px rgba(156, 71, 102, 0.06);
+      --title-font: 'Inter', sans-serif;
+      --star-active: #e89b3c;
+      --star-inactive: #dfd3d8;
+    }
+
+    [data-theme="vampire"] {
+      --bg-gradient: radial-gradient(circle at top right, #2a1222 0%, #140d18 48%, #0c080f 100%);
+      --surface: #1c1321;
+      --surface-alt: #24182b;
+      --surface-soft: #281624;
+      --accent-primary: #d92648;
+      --accent-primary-hover: #b81d3a;
+      --accent-primary-soft: #3d1828;
+      --accent-primary-text: #ff7a95;
+      --accent-secondary: #8c4b6e;
+      --accent-secondary-hover: #753b5a;
+      --accent-secondary-soft: #2e1d36;
+      --accent-secondary-text: #e3c4d8;
+      --text-main: #f3e8ee;
+      --text-muted: #b39ca9;
+      --border-color: #3b273d;
+      --border-dashed: #d92648;
+      --progress-track: #2d1e33;
+      --progress-fill: linear-gradient(90deg, #9e1432, #ff476c);
+      --input-bg: #150e19;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --title-font: 'Cinzel', 'Inter', serif;
+      --star-active: #ff476c;
+      --star-inactive: #453147;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    .theme-surface {
+      background-color: var(--surface);
+      border-color: var(--border-color);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .theme-surface-alt {
+      background-color: var(--surface-alt);
+      border-color: var(--border-color);
+    }
+
+    .theme-surface-soft {
+      background-color: var(--surface-soft);
+      border-color: var(--border-dashed);
+    }
+
+    .theme-title {
+      font-family: var(--title-font);
+      color: var(--accent-primary-text);
+    }
+
+    .theme-text-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-text-primary {
+      color: var(--accent-primary-text);
+    }
+
+    .theme-text-secondary {
+      color: var(--accent-secondary-text);
+    }
+
+    .theme-input {
+      background-color: var(--input-bg);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent-primary) !important;
+      box-shadow: 0 0 0 3px rgba(217, 38, 72, 0.18);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--accent-secondary);
+      color: #ffffff;
+    }
+    .btn-secondary:hover {
+      background-color: var(--accent-secondary-hover);
+    }
+
+    .btn-soft-primary {
+      background-color: var(--accent-primary-soft);
+      color: var(--accent-primary-text);
+    }
+
+    .btn-soft-secondary {
+      background-color: var(--accent-secondary-soft);
+      color: var(--accent-secondary-text);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      background-color: var(--progress-track);
+    }
+
+    .progress-fill {
+      background: var(--progress-fill);
+    }
+
+    /* Decoração de fundo sutil no Modo Vampiresco (Lua de sangue e teia) */
+    .vampire-ornament {
+      display: none;
+    }
+    [data-theme="vampire"] .vampire-ornament {
+      display: block;
+    }
+
+    .cute-ornament {
+      display: block;
+    }
+    [data-theme="vampire"] .cute-ornament {
+      display: none;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: var(--surface-alt);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: var(--accent-primary);
+      border-radius: 999px;
+    }
+
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mascot-float {
+      animation: floatMascot 3.2s ease-in-out infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 md:p-7 relative">
+
+  <!-- Ornamentos Sutis de Fundo (Vampiresco vs Fofo) -->
+  <div class="vampire-ornament pointer-events-none fixed top-3 right-4 opacity-20 z-0">
+    <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+      <circle cx="82" cy="38" r="24" fill="#d92648" />
+      <path d="M120 0 L65 55 M120 25 L55 25 M95 0 L95 65" stroke="#e8dce3" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M120 18 Q95 28 85 10 Q75 30 58 22" stroke="#e8dce3" stroke-width="1" fill="none"/>
+      <path d="M120 42 Q88 52 72 28 Q58 52 38 40" stroke="#e8dce3" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="cute-ornament pointer-events-none fixed top-3 right-5 opacity-30 z-0 text-2xl select-none">
+    🍀 ✨ 🌸
+  </div>
+
+  <div class="max-w-5xl mx-auto w-full relative z-10">
+
+    <!-- ======================================================================
+         CABEÇALHO PRINCIPAL + ALTERNÂNCIA DE TEMA + COMPANHEIRO ENCHIN
+         ====================================================================== -->
+    <header class="theme-surface border rounded-2xl p-4 sm:p-5 mb-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Título e Subtítulo Dinâmicos -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="headerBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full btn-soft-primary">
+              ENHYPEN • ENCHIN
+            </span>
+            <span id="headerSubBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full btn-soft-secondary">
+              Inside Your Pocket, ENCHIN 🍀
+            </span>
+          </div>
+          <h1 id="mainAppTitle" class="theme-title text-xl sm:text-2xl font-extrabold mt-1.5 tracking-tight">
+            🌸🌿 EN-CHIN Reading Log
+          </h1>
+          <p id="mainAppSubtitle" class="theme-text-muted text-xs sm:text-sm mt-0.5">
+            Meu Cronograma de Leitura • Estante oficial ENGENE com metas automáticas
+          </p>
+        </div>
+
+        <!-- Botão de Tema + Ações -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="themeToggleBtn"
+            onclick="toggleTheme()"
+            class="flex-1 sm:flex-none btn-soft-primary border border-transparent hover:opacity-90 active:scale-[0.98] font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span id="themeToggleIcon">🦇</span>
+            <span id="themeToggleText">Modo Vampiresco</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openForm()"
+            class="flex-1 sm:flex-none btn-primary active:scale-[0.98] font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            + Novo Livro
+          </button>
+
+          <button
+            type="button"
+            onclick="exportBackup()"
+            class="btn-soft-secondary active:scale-[0.98] font-semibold text-xs sm:text-sm px-3 py-2.5 rounded-xl transition cursor-pointer"
+            title="Exportar Backup JSON"
+          >
+            Exportar
+          </button>
+
+          <button
+            type="button"
+            onclick="document.getElementById('importFile').click()"
+            class="btn-outline active:scale-[0.98] font-semibold text-xs sm:text-sm px-3 py-2.5 rounded-xl transition cursor-pointer"
+            title="Importar Backup JSON"
+          >
+            Importar
+          </button>
+          <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
+        </div>
+      </div>
+
+      <!-- Barra Interativa do Companheiro ENCHIN -->
+      <div class="mt-4 pt-3.5 border-t" style="border-color: var(--border-color);">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Mascote Ativo + Balão de Fala -->
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="activeCompanionAvatar" class="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl theme-surface-alt border flex items-center justify-center shrink-0 mascot-float p-1">
+              <!-- SVG renderizado via JS -->
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="companionNameBadge" class="text-xs sm:text-sm font-extrabold theme-text-primary">Wonchu</span>
+                <span id="companionMemberTag" class="text-[11px] theme-text-muted font-medium">• Jungwon</span>
+              </div>
+              <div id="companionSpeechBubble" class="mt-1 text-xs sm:text-sm theme-surface-alt border rounded-xl px-3 py-2 italic">
+                "ENGENE, vamos ler mais algumas páginas hoje? Estou torcendo por você! 🐾"
+              </div>
+            </div>
+          </div>
+
+          <!-- Seletor Rápido dos 6 ENCHIN -->
+          <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
+            <span class="text-[11px] font-semibold theme-text-muted">Escolha seu companheiro de leitura:</span>
+            <div id="companionSelectorStrip" class="flex items-center gap-1.5 flex-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Card da Meta Anual -->
+    <section id="annualGoalCard" class="theme-surface border rounded-2xl p-4 sm:px-5 sm:py-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></section>
+
+    <!-- Faixa de Estatísticas Rápidas -->
+    <section id="statsStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4"></section>
+
+    <!-- ======================================================================
+         FORMULÁRIO DE CADASTRO / EDIÇÃO DE LIVRO
+         ====================================================================== -->
+    <section id="bookFormCard" class="hidden theme-surface border rounded-2xl p-4 sm:p-6 mb-5 animate-fade-up">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b" style="border-color: var(--border-color);">
+        <h2 id="formHeading" class="text-base sm:text-lg font-bold theme-text-secondary">
+          Cadastrar Novo Livro ou Maratona
+        </h2>
+        <button
+          type="button"
+          onclick="closeForm()"
+          class="text-xs sm:text-sm font-semibold theme-text-muted hover:opacity-80 px-2.5 py-1 rounded-lg cursor-pointer"
+        >
+          Fechar ✕
+        </button>
+      </div>
+
+      <form id="bookForm" onsubmit="saveBook(event)">
+        <input type="hidden" id="editBookId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Título -->
+          <div class="flex flex-col gap-1.5">
+            <label for="title" class="text-xs font-semibold theme-text-muted">Título do Livro *</label>
+            <input type="text" id="title" placeholder="Ex: Dark Moon: The Blood Altar" required class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Autor(a) -->
+          <div class="flex flex-col gap-1.5">
+            <label for="author" class="text-xs font-semibold theme-text-muted">Autor(a)</label>
+            <input type="text" id="author" placeholder="Ex: HYBE / Cassandra Clare" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Mascote ENCHIN do Livro -->
+          <div class="flex flex-col gap-1.5">
+            <label for="bookMascot" class="text-xs font-semibold theme-text-muted">Mascote ENCHIN deste Livro</label>
+            <select id="bookMascot" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm">
+              <option value="wonchu">🐱 Wonchu (Jungwon)</option>
+              <option value="noxstar">🐈‍⬛ NoxStar (Heeseung)</option>
+              <option value="jake">🐶 Jake (Jake)</option>
+              <option value="snowe">🐻‍❄️ Snowe (Sunghoon)</option>
+              <option value="kishu">🦊 Kishu (Sunoo)</option>
+              <option value="puni">🐥 Pu-Ni (Ni-ki)</option>
+            </select>
+          </div>
+
+          <!-- Formato -->
+          <div class="flex flex-col gap-1.5">
+            <label for="format" class="text-xs font-semibold theme-text-muted">Formato</label>
+            <select id="format" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm">
+              <option value="E-book">E-book</option>
+              <option value="Livro Físico">Livro Físico</option>
+              <option value="Audiobook">Audiobook</option>
+              <option value="Webtoon / Novel">Webtoon / Novel</option>
+            </select>
+          </div>
+
+          <!-- Maratona / Tag -->
+          <div class="flex flex-col gap-1.5">
+            <label for="tag" class="text-xs font-semibold theme-text-muted">Maratona / Tag (opcional)</label>
+            <input type="text" id="tag" placeholder="Ex: Spooky Enchin, Dark Blood" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Unidade -->
+          <div class="flex flex-col gap-1.5">
+            <label for="unitType" class="text-xs font-semibold theme-text-muted">Contar progresso por</label>
+            <select id="unitType" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm">
+              <option value="páginas">Páginas</option>
+              <option value="capítulos">Capítulos</option>
+            </select>
+          </div>
+
+          <!-- Total -->
+          <div class="flex flex-col gap-1.5">
+            <label for="totalPages" class="text-xs font-semibold theme-text-muted">Total (Páginas ou Capítulos) *</label>
+            <input type="number" id="totalPages" min="1" placeholder="Ex: 420" required class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Onde já parou -->
+          <div class="flex flex-col gap-1.5">
+            <label for="currentPage" class="text-xs font-semibold theme-text-muted">Onde já parou (atual)</label>
+            <input type="number" id="currentPage" min="0" value="0" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Tempo já lido -->
+          <div class="flex flex-col gap-1.5">
+            <label for="initialMinutes" class="text-xs font-semibold theme-text-muted">Tempo já lido (opcional - minutos)</label>
+            <input type="number" id="initialMinutes" min="0" value="0" placeholder="Ex: 60" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Data de Início -->
+          <div class="flex flex-col gap-1.5">
+            <label for="startDate" class="text-xs font-semibold theme-text-muted">Data de Início *</label>
+            <input type="date" id="startDate" required class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Modo de Cálculo -->
+          <div class="flex flex-col gap-1.5">
+            <label for="calcMode" class="text-xs font-semibold theme-text-muted">Modo de Cálculo *</label>
+            <select id="calcMode" onchange="toggleCalcFields()" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm">
+              <option value="byEndDate">Definir Data Final (calcula meta/dia)</option>
+              <option value="byPagesPerDay">Definir Meta/Dia (calcula data final)</option>
+            </select>
+          </div>
+
+          <!-- Data Final Desejada -->
+          <div id="endDateField" class="flex flex-col gap-1.5">
+            <label for="endDate" class="text-xs font-semibold theme-text-muted">Data Final Desejada *</label>
+            <input type="date" id="endDate" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Meta por Dia -->
+          <div id="pagesPerDayField" class="hidden flex flex-col gap-1.5">
+            <label for="targetPagesPerDay" class="text-xs font-semibold theme-text-muted">Meta por Dia (Dias Úteis) *</label>
+            <input type="number" id="targetPagesPerDay" min="1" value="25" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Ritmo Fim de Semana -->
+          <div class="flex flex-col gap-1.5">
+            <label for="weekendMode" class="text-xs font-semibold theme-text-muted">Ritmo no Fim de Semana (Sáb/Dom)</label>
+            <select id="weekendMode" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm">
+              <option value="1">Mesmo ritmo dos dias úteis</option>
+              <option value="1.5">Ritmo reforçado (1,5x)</option>
+              <option value="2" selected>Ritmo intenso (2x)</option>
+              <option value="0">Folga no fim de semana (0)</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div class="flex flex-col gap-1.5">
+            <label for="status" class="text-xs font-semibold theme-text-muted">Status</label>
+            <select id="status" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm">
+              <option value="lendo">Lendo agora</option>
+              <option value="fila">Na fila</option>
+              <option value="concluido">Concluído</option>
+              <option value="pausado">Pausado / DNF</option>
+            </select>
+          </div>
+
+          <!-- Capa URL -->
+          <div class="flex flex-col gap-1.5">
+            <label for="coverUrl" class="text-xs font-semibold theme-text-muted">Capa do Livro (Link URL)</label>
+            <input type="url" id="coverUrl" placeholder="https://..." oninput="previewCoverUrl(this.value)" class="theme-input w-full px-3 py-2.5 rounded-xl border text-sm" />
+          </div>
+
+          <!-- Capa Upload -->
+          <div class="flex flex-col gap-1.5">
+            <label for="coverFile" class="text-xs font-semibold theme-text-muted">Ou escolher foto da galeria</label>
+            <div class="flex items-center gap-2.5">
+              <input type="file" id="coverFile" accept="image/*" onchange="handleCoverUpload(event)" class="theme-input w-full px-2.5 py-2 rounded-xl border text-xs" />
+              <div id="coverPreviewThumb" class="w-11 h-16 rounded-lg border btn-soft-primary text-[11px] font-bold flex items-center justify-center shrink-0 overflow-hidden" style="border-color: var(--border-color);">
+                Capa
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <button type="submit" class="w-full sm:w-auto btn-secondary font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+            Salvar Livro
+          </button>
+          <button type="button" onclick="closeForm()" class="w-full sm:w-auto btn-outline font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ======================================================================
+         BARRA DE BUSCA + ALTERNÂNCIA LISTA / ESTANTE
+         ====================================================================== -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
+      <div class="relative flex-1">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm theme-text-muted">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar por título, autor, tag ou personagem ENCHIN..."
+          oninput="render()"
+          class="theme-input w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-sm"
+        />
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button
+          type="button"
+          id="btnViewList"
+          onclick="setViewMode('list')"
+          class="btn-soft-secondary font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          📋 Lista
+        </button>
+        <button
+          type="button"
+          id="btnViewShelf"
+          onclick="setViewMode('shelf')"
+          class="btn-outline font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          📚 Estante
+        </button>
+      </div>
+    </div>
+
+    <!-- Abas de Filtro -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 custom-scroll">
+      <button type="button" data-filter="todos" onclick="setFilter('todos', this)" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer">
+        Todos os Livros
+      </button>
+      <button type="button" data-filter="lendo" onclick="setFilter('lendo', this)" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer">
+        Lendo Agora
+      </button>
+      <button type="button" data-filter="fila" onclick="setFilter('fila', this)" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer">
+        Na Fila
+      </button>
+      <button type="button" data-filter="concluido" onclick="setFilter('concluido', this)" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer">
+        Concluídos
+      </button>
+      <button type="button" data-filter="pausado" onclick="setFilter('pausado', this)" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer">
+        Pausados / DNF
+      </button>
+    </nav>
+
+    <!-- Conteúdo Principal (Lista ou Estante) -->
+    <main id="booksContainer"></main>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toastBox" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-sm z-50 hidden btn-primary px-4 py-3 rounded-2xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 animate-fade-up">
+    <span id="toastMessage">Mensagem</span>
+    <button type="button" onclick="hideToast()" class="text-white/80 hover:text-white font-bold cursor-pointer">✕</button>
+  </div>
+
+  <!-- Modal Customizado -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="theme-surface border rounded-2xl max-w-sm w-full p-5 shadow-xl animate-fade-up">
+      <h3 id="modalTitle" class="text-base font-bold theme-text-primary mb-2">Confirmar</h3>
+      <p id="modalMessage" class="text-sm theme-text-muted mb-4"></p>
+      <input type="number" id="modalNumberInput" min="1" class="hidden theme-input w-full px-3.5 py-2.5 rounded-xl border text-sm mb-4" />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal()" class="btn-outline px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer">
+          Cancelar
+        </button>
+        <button type="button" id="modalConfirmBtn" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       DADOS DOS 6 PERSONAGENS OFICIAIS ENCHIN (ENHYPEN) + SVGs EMBUTIDOS
+       ========================================================================== */
+    const ENCHIN_CHARACTERS = {
+      wonchu: {
+        id: "wonchu",
+        name: "Wonchu",
+        member: "Jungwon",
+        color: "#f9d648",
+        quoteCute: "ENGENE, vamos bater a meta de hoje juntos? Minha patinha da sorte está com você! 🐱✨",
+        quoteVampire: "Sob a lua carmesim, cada página lida fortalece nosso pacto, ENGENE. 🦇🐱"
+      },
+      noxstar: {
+        id: "noxstar",
+        name: "NoxStar",
+        member: "Heeseung",
+        color: "#4a4a52",
+        quoteCute: "Coloque uma trilha sonora relaxante e mergulhe na leitura de hoje! 🎸🐈‍⬛",
+        quoteVampire: "A noite pertence aos vampiros e aos leitores insaciáveis. Avance na sua leitura! 🌑🦇"
+      },
+      jake: {
+        id: "jake",
+        name: "Jake",
+        member: "Jake",
+        color: "#e69d55",
+        quoteCute: "Boné virado para trás e foco total! Você consegue terminar esse capítulo hoje! 🧢🐶",
+        quoteVampire: "Nem mesmo a escuridão da noite impede um ENGENE determinado de devorar um bom livro! 🩸🐶"
+      },
+      snowe: {
+        id: "snowe",
+        name: "Snowe",
+        member: "Sunghoon",
+        color: "#89c4f4",
+        quoteCute: "Elegância e constância: um pouquinho por dia e logo você fecha o livro! ❄️🐻‍❄️",
+        quoteVampire: "Frio como a neve, intenso como sangue eterno. Continue sua jornada literária! 🥀❄️"
+      },
+      kishu: {
+        id: "kishu",
+        name: "Kishu",
+        member: "Sunoo",
+        color: "#f48fb1",
+        quoteCute: "Leitura em dia deixa o coração quentinho e brilhando! Vamos lá! 💖🦊",
+        quoteVampire: "Um sorriso doce com presinhas afiadas... que tal devorar mais páginas esta noite? 🧛‍♂️💖"
+      },
+      puni: {
+        id: "puni",
+        name: "Pu-Ni",
+        member: "Ni-ki",
+        color: "#ff9e44",
+        quoteCute: "Óculos escuros no estilo e ritmo acelerado nas páginas! Bora ler! 😎🐥",
+        quoteVampire: "Quando a meia-noite chega, o verdadeiro ritmo de leitura começa. Não pare agora! 🦇😎"
+      }
+    };
+
+    function getEnchinSVG(charId, isVampire = false) {
+      const id = ENCHIN_CHARACTERS[charId] ? charId : "wonchu";
+
+      // Acessórios opcionais do Modo Vampiresco (capinha carmesim e presinhas)
+      const vampireCape = isVampire
+        ? `<path d="M18 68 Q50 56 82 68 L90 92 Q50 84 10 92 Z" fill="#8f112b" stroke="#2b060e" stroke-width="2.5"/>
+           <path d="M22 66 L14 55 L30 62 Z M78 66 L86 55 L70 62 Z" fill="#b81838" stroke="#2b060e" stroke-width="2"/>`
+        : "";
+      const vampireFangs = isVampire
+        ? `<polygon points="44,63 46.5,69 49,63" fill="#ffffff" stroke="#2b060e" stroke-width="1"/>
+           <polygon points="51,63 53.5,69 56,63" fill="#ffffff" stroke="#2b060e" stroke-width="1"/>`
+        : "";
+      const miniBat = isVampire
+        ? `<path d="M76 16 Q81 11 85 16 Q89 11 94 16 Q89 20 85 18 Q81 20 76 16 Z" fill="#d92648"/>`
+        : "";
+
+      if (id === "wonchu") {
+        // Wonchu: gatinho branco com mancha amarela na orelha/rosto e bigodinhos
+        return `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            ${vampireCape}
+            <!-- Orelhas -->
+            <path d="M22 42 L20 16 L42 28 Z" fill="#f9d648" stroke="#2b2328" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M25 36 L24 22 L36 29 Z" fill="#f49ac1"/>
+            <path d="M78 42 L80 16 L58 28 Z" fill="#fffdf7" stroke="#2b2328" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M75 36 L76 22 L64 29 Z" fill="#f49ac1"/>
+            <!-- Cabeça -->
+            <ellipse cx="50" cy="54" rx="33" ry="27" fill="#fffdf7" stroke="#2b2328" stroke-width="3"/>
+            <!-- Mancha amarela esquerda -->
+            <path d="M22 42 Q38 35 42 54 Q34 65 20 58 Q18 50 22 42 Z" fill="#f9d648"/>
+            <!-- Olhos (um brilhante, um piscando) -->
+            <circle cx="36" cy="52" r="6" fill="#2b2328"/>
+            <circle cx="34" cy="50" r="2.2" fill="#ffffff"/>
+            <path d="M58 52 Q64 46 70 52" fill="none" stroke="#2b2328" stroke-width="3" stroke-linecap="round"/>
+            <!-- Nariz e boca -->
+            <ellipse cx="50" cy="57" rx="2.5" ry="1.8" fill="#2b2328"/>
+            <path d="M45 62 Q50 69 55 62 Z" fill="#e86f8c" stroke="#2b2328" stroke-width="2"/>
+            ${vampireFangs}
+            <!-- Pintinha e bigodes -->
+            <circle cx="62" cy="61" r="1.5" fill="#2b2328"/>
+            <path d="M13 50 L21 51 M13 56 L21 56 M79 51 L87 50 M79 56 L87 56" stroke="#2b2328" stroke-width="2.5" stroke-linecap="round"/>
+            ${miniBat}
+          </svg>
+        `;
+      }
+
+      if (id === "noxstar") {
+        // NoxStar: gatinho cinza escuro/preto com argolinha na orelha direita
+        return `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            ${vampireCape}
+            <!-- Orelhas -->
+            <path d="M22 42 L20 16 L42 28 Z" fill="#4f4f58" stroke="#1f1d24" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M78 42 L80 16 L58 28 Z" fill="#4f4f58" stroke="#1f1d24" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Piercing/argola na orelha -->
+            <circle cx="22" cy="24" r="4" fill="none" stroke="#d8d8e0" stroke-width="2.5"/>
+            <!-- Cabeça -->
+            <ellipse cx="50" cy="54" rx="33" ry="27" fill="#4f4f58" stroke="#1f1d24" stroke-width="3"/>
+            <!-- Sobrancelha estilosa e olhos -->
+            <path d="M31 44 L41 47" stroke="#1f1d24" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="36" cy="53" r="4.5" fill="#1f1d24"/>
+            <circle cx="34.5" cy="51.5" r="1.5" fill="#ffffff"/>
+            <path d="M58 53 Q64 48 70 53" fill="none" stroke="#1f1d24" stroke-width="3" stroke-linecap="round"/>
+            <!-- Boca -->
+            <ellipse cx="50" cy="57" rx="2.5" ry="1.8" fill="#1f1d24"/>
+            <path d="M46 62 Q50 67 54 62 Z" fill="#e86f8c" stroke="#1f1d24" stroke-width="2"/>
+            ${vampireFangs}
+            <!-- Bigodinhos brancos -->
+            <path d="M18 52 L25 53 M18 57 L25 57 M75 53 L82 52 M75 57 L82 57" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            ${miniBat}
+          </svg>
+        `;
+      }
+
+      if (id === "jake") {
+        // Jake: cachorrinho caramelo com boné azul virado para trás
+        return `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            ${vampireCape}
+            <!-- Orelhas caidinhas -->
+            <ellipse cx="20" cy="55" rx="9" ry="15" transform="rotate(18 20 55)" fill="#d68c45" stroke="#2b2328" stroke-width="3"/>
+            <ellipse cx="80" cy="55" rx="9" ry="15" transform="rotate(-18 80 55)" fill="#d68c45" stroke="#2b2328" stroke-width="3"/>
+            <!-- Cabeça -->
+            <ellipse cx="50" cy="56" rx="31" ry="26" fill="#e69d55" stroke="#2b2328" stroke-width="3"/>
+            <!-- Focinho branco -->
+            <ellipse cx="50" cy="64" rx="18" ry="13" fill="#fffdf7"/>
+            <!-- Boné azul virado para trás -->
+            <path d="M23 40 Q25 18 50 18 Q75 18 77 40 Z" fill="#3a7bd5" stroke="#2b2328" stroke-width="3"/>
+            <path d="M36 37 Q50 28 64 37" fill="#fffdf7" stroke="#2b2328" stroke-width="2.5"/>
+            <rect x="40" y="33" width="20" height="5" rx="2.5" fill="#f5b041" stroke="#2b2328" stroke-width="2"/>
+            <!-- Olhos -->
+            <circle cx="37" cy="53" r="4.5" fill="#2b2328"/>
+            <circle cx="35.5" cy="51.5" r="1.5" fill="#ffffff"/>
+            <path d="M58 53 Q63 48 68 53" fill="none" stroke="#2b2328" stroke-width="3" stroke-linecap="round"/>
+            <!-- Focinho e linguinha -->
+            <ellipse cx="50" cy="59" rx="3.5" ry="2.5" fill="#2b2328"/>
+            <path d="M44 64 Q50 69 56 64" fill="none" stroke="#2b2328" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M50 66 Q53 72 56 66" fill="#f48fb1" stroke="#2b2328" stroke-width="1.8"/>
+            ${vampireFangs}
+            ${miniBat}
+          </svg>
+        `;
+      }
+
+      if (id === "snowe") {
+        // Snowe: ursinho/cachorrinho branco fofo com sobrancelhas expressivas
+        return `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            ${vampireCape}
+            <!-- Orelhinhas arredondadas -->
+            <circle cx="27" cy="28" r="10" fill="#ffffff" stroke="#2b2328" stroke-width="3"/>
+            <circle cx="73" cy="28" r="10" fill="#ffffff" stroke="#2b2328" stroke-width="3"/>
+            <!-- Cabeça fofa -->
+            <ellipse cx="50" cy="54" rx="33" ry="28" fill="#ffffff" stroke="#2b2328" stroke-width="3"/>
+            <!-- Sobrancelhas marcantes -->
+            <rect x="30" y="42" width="11" height="3.5" rx="1.5" fill="#2b2328"/>
+            <rect x="59" y="42" width="11" height="3.5" rx="1.5" fill="#2b2328"/>
+            <!-- Olhos -->
+            <circle cx="36" cy="52" r="4.5" fill="#2b2328"/>
+            <circle cx="34.5" cy="50.5" r="1.5" fill="#ffffff"/>
+            <path d="M66 49 L59 52 L66 55" fill="none" stroke="#2b2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Focinho e sorriso -->
+            <ellipse cx="50" cy="57" rx="3.2" ry="2.2" fill="#2b2328"/>
+            <path d="M43 62 Q50 71 57 62 Z" fill="#e86f8c" stroke="#2b2328" stroke-width="2.2"/>
+            ${vampireFangs}
+            ${miniBat}
+          </svg>
+        `;
+      }
+
+      if (id === "kishu") {
+        // Kishu: raposinha/gatinha branca com interior das orelhas rosa
+        return `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            ${vampireCape}
+            <!-- Orelhas pontudinhas -->
+            <path d="M22 44 L18 15 L43 29 Z" fill="#ffffff" stroke="#2b2328" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M25 38 L22 21 L38 30 Z" fill="#f48fb1"/>
+            <path d="M78 44 L82 15 L57 29 Z" fill="#ffffff" stroke="#2b2328" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M75 38 L78 21 L62 30 Z" fill="#f48fb1"/>
+            <!-- Cabeça -->
+            <ellipse cx="50" cy="55" rx="32" ry="26" fill="#ffffff" stroke="#2b2328" stroke-width="3"/>
+            <!-- Olhos felizes fechadinhos -->
+            <path d="M31 52 Q37 45 43 52" fill="none" stroke="#2b2328" stroke-width="3" stroke-linecap="round"/>
+            <path d="M57 52 Q63 45 69 52" fill="none" stroke="#2b2328" stroke-width="3" stroke-linecap="round"/>
+            <!-- Bochechas rosadas -->
+            <ellipse cx="29" cy="58" rx="4.5" ry="2.5" fill="#f8bbd0"/>
+            <ellipse cx="71" cy="58" rx="4.5" ry="2.5" fill="#f8bbd0"/>
+            <!-- Nariz e sorriso aberto -->
+            <ellipse cx="50" cy="57" rx="2.5" ry="1.8" fill="#2b2328"/>
+            <path d="M44 62 Q50 70 56 62 Z" fill="#e86f8c" stroke="#2b2328" stroke-width="2"/>
+            ${vampireFangs}
+            ${miniBat}
+          </svg>
+        `;
+      }
+
+      // Pu-Ni: pintinho/patinho amarelo com topete e óculos escuros na testa
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+          ${vampireCape}
+          <!-- Topete -->
+          <path d="M42 25 L38 12 L49 20 L54 10 L58 21 L65 15 L60 26 Z" fill="#f9d648" stroke="#2b2328" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Cabeça amarela -->
+          <ellipse cx="50" cy="54" rx="31" ry="28" fill="#f9d648" stroke="#2b2328" stroke-width="3"/>
+          <!-- Óculos escuros na testa -->
+          <rect x="27" y="30" width="20" height="11" rx="4" fill="#232329" stroke="#111" stroke-width="2"/>
+          <rect x="53" y="30" width="20" height="11" rx="4" fill="#232329" stroke="#111" stroke-width="2"/>
+          <line x1="47" y1="34" x2="53" y2="34" stroke="#232329" stroke-width="3"/>
+          <!-- Olhos -->
+          <circle cx="37" cy="51" r="4" fill="#2b2328"/>
+          <circle cx="35.8" cy="49.8" r="1.4" fill="#ffffff"/>
+          <circle cx="63" cy="51" r="4" fill="#2b2328"/>
+          <circle cx="61.8" cy="49.8" r="1.4" fill="#ffffff"/>
+          <!-- Bico laranja -->
+          <ellipse cx="50" cy="61" rx="9" ry="6.5" fill="#ff8c3b" stroke="#2b2328" stroke-width="2.5"/>
+          <ellipse cx="50" cy="61" rx="4" ry="2.2" fill="#d95b16"/>
+          ${vampireFangs}
+          ${miniBat}
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       ESTADO DA APLICAÇÃO E ARMAZENAMENTO LOCAL
+       ========================================================================== */
+    const STORAGE_KEY = "enchin_reading_log_books_v1";
+    const GOAL_KEY = "enchin_reading_log_goal_v1";
+    const THEME_KEY = "enchin_reading_log_theme_v1";
+    const COMPANION_KEY = "enchin_reading_log_companion_v1";
+
+    let books = [];
+    let annualGoal = 12;
+    let currentTheme = "cute"; // 'cute' ou 'vampire'
+    let activeCompanion = "wonchu";
+    let currentFilter = "todos";
+    let viewMode = "list";
+    let expandedSchedules = {};
+    let expandedNotes = {};
+    let uploadedCoverData = "";
+    let toastTimer = null;
+    let modalCallback = null;
+
+    function loadInitialData() {
+      try {
+        // Migração suave caso o usuário já tenha dados da versão pastel anterior
+        const existingNew = localStorage.getItem(STORAGE_KEY);
+        const existingOld = localStorage.getItem("cronograma_leitura_pastel_v2");
+        if (existingNew) {
+          books = JSON.parse(existingNew);
+        } else if (existingOld) {
+          books = JSON.parse(existingOld);
+        }
+        if (!Array.isArray(books)) books = [];
+      } catch {
+        books = [];
+      }
+
+      const savedGoal = parseInt(localStorage.getItem(GOAL_KEY) || localStorage.getItem("cronograma_leitura_meta_anual_v2") || "12", 10);
+      annualGoal = savedGoal > 0 ? savedGoal : 12;
+
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "vampire" || savedTheme === "cute") {
+        currentTheme = savedTheme;
+      }
+
+      const savedComp = localStorage.getItem(COMPANION_KEY);
+      if (savedComp && ENCHIN_CHARACTERS[savedComp]) {
+        activeCompanion = savedComp;
+      }
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+      } catch {
+        showToast("Limite de armazenamento atingido. Use imagens menores.", true);
+      }
+    }
+
+    /* ==========================================================================
+       CONTROLE DE TEMA DUPLO (FOFO PASTEL <-> VAMPIRESCO DARK BLOOD)
+       ========================================================================== */
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+
+      const isVamp = theme === "vampire";
+      document.getElementById("themeToggleIcon").textContent = isVamp ? "🌸" : "🦇";
+      document.getElementById("themeToggleText").textContent = isVamp ? "Modo Fofo Pastel" : "Modo Vampiresco";
+
+      document.getElementById("headerBadge").textContent = isVamp ? "DARK BLOOD • SPOOKY ENCHIN" : "ENHYPEN • ENCHIN";
+      document.getElementById("headerSubBadge").textContent = isVamp ? "ENGENE Night Library 🦇" : "Inside Your Pocket, ENCHIN 🍀";
+      document.getElementById("mainAppTitle").textContent = isVamp
+        ? "🦇🥀 EN-CHIN Dark Reading Log"
+        : "🌸🌿 EN-CHIN Reading Log";
+      document.getElementById("mainAppSubtitle").textContent = isVamp
+        ? "Biblioteca Noturna ENGENE • Acompanhe suas leituras sob a lua de sangue"
+        : "Meu Cronograma de Leitura • Estante oficial ENGENE com metas automáticas";
+
+      renderCompanionBar();
+      render();
+    }
+
+    function toggleTheme() {
+      const next = currentTheme === "cute" ? "vampire" : "cute";
+      applyTheme(next);
+      showToast(
+        next === "vampire"
+          ? "Modo Vampiresco (Dark Blood / Spooky Enchin) ativado! 🦇"
+          : "Modo Fofo Pastel (ENCHIN Cute) ativado! 🌸"
+      );
+    }
+
+    function selectCompanion(charId) {
+      if (!ENCHIN_CHARACTERS[charId]) return;
+      activeCompanion = charId;
+      localStorage.setItem(COMPANION_KEY, charId);
+      renderCompanionBar();
+    }
+
+    function renderCompanionBar() {
+      const isVamp = currentTheme === "vampire";
+      const char = ENCHIN_CHARACTERS[activeCompanion] || ENCHIN_CHARACTERS.wonchu;
+
+      document.getElementById("activeCompanionAvatar").innerHTML = getEnchinSVG(char.id, isVamp);
+      document.getElementById("companionNameBadge").textContent = isVamp ? `Spooky ${char.name}` : char.name;
+      document.getElementById("companionMemberTag").textContent = `• ${char.member}`;
+      document.getElementById("companionSpeechBubble").textContent = `"${isVamp ? char.quoteVampire : char.quoteCute}"`;
+
+      const strip = document.getElementById("companionSelectorStrip");
+      strip.innerHTML = Object.values(ENCHIN_CHARACTERS).map(item => {
+        const isSelected = item.id === activeCompanion;
+        return `
+          <button
+            type="button"
+            onclick="selectCompanion('${item.id}')"
+            title="${item.name} (${item.member})"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border p-1 transition cursor-pointer flex items-center justify-center ${isSelected ? "btn-soft-primary ring-2 scale-105" : "theme-surface-alt opacity-75 hover:opacity-100"}"
+            style="border-color: ${isSelected ? "var(--accent-primary)" : "var(--border-color)"}; --tw-ring-color: var(--accent-primary);"
+          >
+            ${getEnchinSVG(item.id, isVamp)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    /* ==========================================================================
+       UTILITÁRIOS DE UI (TOAST, MODAL, DATAS, FORMATAÇÃO)
+       ========================================================================== */
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastMessage").textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+    }
+
+    function hideToast() {
+      document.getElementById("toastBox").classList.add("hidden");
+    }
+
+    function openModal({ title, message, showInput = false, defaultValue = "", confirmLabel = "Confirmar", onConfirm }) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const inputEl = document.getElementById("modalNumberInput");
+      if (showInput) {
+        inputEl.value = defaultValue;
+        inputEl.classList.remove("hidden");
+      } else {
+        inputEl.classList.add("hidden");
+      }
+      document.getElementById("modalConfirmBtn").textContent = confirmLabel;
+      modalCallback = onConfirm;
+      document.getElementById("customModal").classList.remove("hidden");
+      if (showInput) setTimeout(() => inputEl.focus(), 50);
+    }
+
+    function closeModal() {
+      modalCallback = null;
+      document.getElementById("customModal").classList.add("hidden");
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      if (modalCallback) {
+        const val = document.getElementById("modalNumberInput").value;
+        modalCallback(val);
+      }
+      closeModal();
+    });
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function todayISO() {
+      const d = new Date();
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().split("T")[0];
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatDuration(totalMinutes) {
+      const mins = Math.max(0, Math.round(totalMinutes || 0));
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m}min`;
+      if (m === 0) return `${h}h`;
+      return `${h}h ${m}min`;
+    }
+
+    function getDayName(iso) {
+      const days = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+      const d = new Date(iso + "T12:00:00");
+      return days[d.getDay()];
+    }
+
+    function isWeekend(iso) {
+      const d = new Date(iso + "T12:00:00");
+      const day = d.getDay();
+      return day === 0 || day === 6;
+    }
+
+    function addDays(iso, days) {
+      const d = new Date(iso + "T12:00:00");
+      d.setDate(d.getDate() + days);
+      return d.toISOString().split("T")[0];
+    }
+
+    /* ==========================================================================
+       CAPAS (LINK URL OU UPLOAD COM COMPRESSÃO VIA CANVAS)
+       ========================================================================== */
+    function previewCoverUrl(url) {
+      const box = document.getElementById("coverPreviewThumb");
+      if (url && url.trim()) {
+        uploadedCoverData = "";
+        box.innerHTML = `<img src="${escapeHTML(url.trim())}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='Erro'" />`;
+      } else if (!uploadedCoverData) {
+        box.textContent = "Capa";
+      }
+    }
+
+    function handleCoverUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxW = 240;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedCoverData = canvas.toDataURL("image/jpeg", 0.78);
+          document.getElementById("coverUrl").value = "";
+          document.getElementById("coverPreviewThumb").innerHTML =
+            `<img src="${uploadedCoverData}" style="width:100%;height:100%;object-fit:cover;" />`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ==========================================================================
+       FORMULÁRIO DE CADASTRO E CÁLCULO DE CRONOGRAMA
+       ========================================================================== */
+    function openForm(bookId = null) {
+      const card = document.getElementById("bookFormCard");
+      const form = document.getElementById("bookForm");
+      form.reset();
+      uploadedCoverData = "";
+      document.getElementById("coverPreviewThumb").textContent = "Capa";
+      document.getElementById("editBookId").value = "";
+
+      if (bookId) {
+        const b = books.find(item => item.id === bookId);
+        if (!b) return;
+        document.getElementById("formHeading").textContent = "Editar Livro";
+        document.getElementById("editBookId").value = b.id;
+        document.getElementById("title").value = b.title;
+        document.getElementById("author").value = b.author || "";
+        document.getElementById("bookMascot").value = b.mascot || activeCompanion;
+        document.getElementById("format").value = b.format || "E-book";
+        document.getElementById("tag").value = b.tag || "";
+        document.getElementById("unitType").value = b.unitType || "páginas";
+        document.getElementById("totalPages").value = b.totalPages;
+        document.getElementById("currentPage").value = b.currentPage;
+        document.getElementById("initialMinutes").value = b.minutesRead || 0;
+        document.getElementById("startDate").value = b.startDate;
+        document.getElementById("calcMode").value = b.calcMode || "byEndDate";
+        document.getElementById("endDate").value = b.endDate;
+        document.getElementById("targetPagesPerDay").value = b.targetPagesPerDay || 25;
+        document.getElementById("weekendMode").value = b.weekendMode || "2";
+        document.getElementById("status").value = b.status;
+
+        if (b.cover) {
+          if (b.cover.startsWith("data:")) {
+            uploadedCoverData = b.cover;
+            document.getElementById("coverPreviewThumb").innerHTML =
+              `<img src="${b.cover}" style="width:100%;height:100%;object-fit:cover;" />`;
+          } else {
+            document.getElementById("coverUrl").value = b.cover;
+            previewCoverUrl(b.cover);
+          }
+        }
+      } else {
+        document.getElementById("formHeading").textContent = "Cadastrar Novo Livro ou Maratona";
+        document.getElementById("bookMascot").value = activeCompanion;
+        document.getElementById("startDate").value = todayISO();
+        document.getElementById("endDate").value = addDays(todayISO(), 14);
+      }
+
+      toggleCalcFields();
+      card.classList.remove("hidden");
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeForm() {
+      document.getElementById("bookFormCard").classList.add("hidden");
+    }
+
+    function toggleCalcFields() {
+      const mode = document.getElementById("calcMode").value;
+      document.getElementById("endDateField").classList.toggle("hidden", mode !== "byEndDate");
+      document.getElementById("pagesPerDayField").classList.toggle("hidden", mode !== "byPagesPerDay");
+    }
+
+    function generateSchedule(book) {
+      const remainingPages = Math.max(0, book.totalPages - book.currentPage);
+      if (remainingPages === 0) return [];
+
+      const weightWeekend = parseFloat(book.weekendMode);
+      const today = todayISO();
+      const start = (book.currentPage > 0 && book.startDate < today) ? today : book.startDate;
+      let dates = [];
+
+      if (book.calcMode === "byEndDate") {
+        let end = book.endDate < start ? start : book.endDate;
+        let cursor = start;
+        while (cursor <= end) {
+          const w = isWeekend(cursor) ? weightWeekend : 1;
+          if (w > 0 || cursor === end) {
+            dates.push({ date: cursor, weight: w > 0 ? w : 1 });
+          }
+          cursor = addDays(cursor, 1);
+        }
+        if (dates.length === 0) {
+          dates.push({ date: start, weight: 1 });
+        }
+
+        const totalWeight = dates.reduce((acc, item) => acc + item.weight, 0);
+        let accumulatedPage = book.currentPage;
+        let distributed = 0;
+
+        return dates.map((item, idx) => {
+          let pagesToday;
+          if (idx === dates.length - 1) {
+            pagesToday = remainingPages - distributed;
+          } else {
+            pagesToday = Math.max(1, Math.round((remainingPages * item.weight) / totalWeight));
+            if (distributed + pagesToday > remainingPages) {
+              pagesToday = Math.max(0, remainingPages - distributed);
+            }
+          }
+          distributed += pagesToday;
+          const fromPage = accumulatedPage + 1;
+          accumulatedPage += pagesToday;
+
+          return {
+            date: item.date,
+            pages: pagesToday,
+            fromPage: pagesToday > 0 ? fromPage : accumulatedPage,
+            toPage: accumulatedPage,
+            done: false
+          };
+        }).filter(d => d.pages > 0);
+      } else {
+        const basePages = Math.max(1, parseInt(book.targetPagesPerDay, 10) || 20);
+        let cursor = start;
+        let accumulatedPage = book.currentPage;
+        let schedule = [];
+        let safety = 0;
+
+        while (accumulatedPage < book.totalPages && safety < 1500) {
+          const w = isWeekend(cursor) ? weightWeekend : 1;
+          if (w > 0) {
+            let pagesToday = Math.max(1, Math.round(basePages * w));
+            if (accumulatedPage + pagesToday > book.totalPages) {
+              pagesToday = book.totalPages - accumulatedPage;
+            }
+            const fromPage = accumulatedPage + 1;
+            accumulatedPage += pagesToday;
+            schedule.push({
+              date: cursor,
+              pages: pagesToday,
+              fromPage,
+              toPage: accumulatedPage,
+              done: false
+            });
+          }
+          cursor = addDays(cursor, 1);
+          safety++;
+        }
+        return schedule;
+      }
+    }
+
+    function saveBook(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editBookId").value;
+      const totalPages = parseInt(document.getElementById("totalPages").value, 10);
+      const currentPage = Math.min(totalPages, Math.max(0, parseInt(document.getElementById("currentPage").value, 10) || 0));
+      const calcMode = document.getElementById("calcMode").value;
+      const startDate = document.getElementById("startDate").value;
+      const endDate = document.getElementById("endDate").value || addDays(startDate, 14);
+      const targetPagesPerDay = parseInt(document.getElementById("targetPagesPerDay").value, 10) || 20;
+      const coverUrlInput = document.getElementById("coverUrl").value.trim();
+      const finalCover = uploadedCoverData || coverUrlInput || "";
+
+      if (editId) {
+        const idx = books.findIndex(b => b.id === editId);
+        if (idx !== -1) {
+          const existing = books[idx];
+          existing.title = document.getElementById("title").value.trim();
+          existing.author = document.getElementById("author").value.trim();
+          existing.mascot = document.getElementById("bookMascot").value;
+          existing.format = document.getElementById("format").value;
+          existing.tag = document.getElementById("tag").value.trim();
+          existing.unitType = document.getElementById("unitType").value;
+          existing.totalPages = totalPages;
+          existing.currentPage = currentPage;
+          existing.minutesRead = parseInt(document.getElementById("initialMinutes").value, 10) || 0;
+          existing.startDate = startDate;
+          existing.endDate = endDate;
+          existing.calcMode = calcMode;
+          existing.targetPagesPerDay = targetPagesPerDay;
+          existing.weekendMode = document.getElementById("weekendMode").value;
+          existing.status = currentPage >= totalPages ? "concluido" : document.getElementById("status").value;
+          existing.cover = finalCover;
+          existing.schedule = generateSchedule(existing);
+          if (existing.schedule.length > 0 && calcMode === "byPagesPerDay") {
+            existing.endDate = existing.schedule[existing.schedule.length - 1].date;
+          }
+          showToast(`"${existing.title}" atualizado!`);
+        }
+      } else {
+        const newBook = {
+          id: Date.now().toString(),
+          title: document.getElementById("title").value.trim(),
+          author: document.getElementById("author").value.trim(),
+          mascot: document.getElementById("bookMascot").value,
+          format: document.getElementById("format").value,
+          tag: document.getElementById("tag").value.trim(),
+          unitType: document.getElementById("unitType").value,
+          totalPages,
+          currentPage,
+          minutesRead: parseInt(document.getElementById("initialMinutes").value, 10) || 0,
+          startDate,
+          endDate,
+          calcMode,
+          targetPagesPerDay,
+          weekendMode: document.getElementById("weekendMode").value,
+          status: currentPage >= totalPages ? "concluido" : document.getElementById("status").value,
+          cover: finalCover,
+          rating: 0,
+          review: "",
+          finishedDate: currentPage >= totalPages ? todayISO() : "",
+          notes: [],
+          schedule: []
+        };
+
+        newBook.schedule = generateSchedule(newBook);
+        if (newBook.schedule.length > 0 && calcMode === "byPagesPerDay") {
+          newBook.endDate = newBook.schedule[newBook.schedule.length - 1].date;
+        }
+        books.unshift(newBook);
+        expandedSchedules[newBook.id] = true;
+        showToast(`Cronograma de "${newBook.title}" gerado!`);
+      }
+
+      saveToStorage();
+      closeForm();
+      render();
+    }
+
+    /* ==========================================================================
+       AÇÕES NOS LIVROS (PROGRESSO, TEMPO, AVALIAÇÃO, NOTAS, BACKUP)
+       ========================================================================== */
+    function updateProgress(bookId, newPageVal) {
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+      const page = Math.max(0, Math.min(book.totalPages, parseInt(newPageVal, 10) || 0));
+      book.currentPage = page;
+
+      if (page >= book.totalPages) {
+        book.status = "concluido";
+        if (!book.finishedDate) book.finishedDate = todayISO();
+        book.schedule = [];
+        showToast(`Parabéns! Você concluiu "${book.title}" 🎉`);
+      } else {
+        if (book.status === "concluido" || book.status === "fila") book.status = "lendo";
+        book.schedule = generateSchedule(book);
+        if (book.schedule.length > 0 && book.calcMode === "byPagesPerDay") {
+          book.endDate = book.schedule[book.schedule.length - 1].date;
+        }
+        showToast("Progresso atualizado e cronograma recalculado!");
+      }
+
+      saveToStorage();
+      render();
+    }
+
+    function addReadingTime(bookId) {
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+      const h = parseInt(document.getElementById(`add-h-${bookId}`).value, 10) || 0;
+      const m = parseInt(document.getElementById(`add-m-${bookId}`).value, 10) || 0;
+      const added = h * 60 + m;
+      if (added <= 0) return;
+
+      book.minutesRead = (book.minutesRead || 0) + added;
+      saveToStorage();
+      render();
+      showToast(`+${formatDuration(added)} adicionados ao tempo de leitura!`);
+    }
+
+    function resetReadingTime(bookId) {
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+      openModal({
+        title: "Zerar tempo registrado",
+        message: `Deseja zerar o tempo de leitura acumulado em "${book.title}"?`,
+        confirmLabel: "Zerar tempo",
+        onConfirm: () => {
+          book.minutesRead = 0;
+          saveToStorage();
+          render();
+          showToast("Tempo zerado.");
+        }
+      });
+    }
+
+    function setRating(bookId, stars) {
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+      book.rating = stars;
+      saveToStorage();
+      render();
+    }
+
+    function saveReview(bookId) {
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+      book.review = document.getElementById(`review-text-${bookId}`).value;
+      saveToStorage();
+      showToast("Resenha final salva!");
+    }
+
+    function toggleDayCheck(bookId, dayIndex) {
+      const book = books.find(b => b.id === bookId);
+      if (!book || !book.schedule[dayIndex]) return;
+      const item = book.schedule[dayIndex];
+      item.done = !item.done;
+
+      if (item.done) {
+        book.currentPage = Math.max(book.currentPage, item.toPage);
+        if (book.status === "fila") book.status = "lendo";
+      } else {
+        book.currentPage = Math.max(0, item.fromPage - 1);
+      }
+
+      if (book.currentPage >= book.totalPages) {
+        book.status = "concluido";
+        if (!book.finishedDate) book.finishedDate = todayISO();
+        showToast(`Leitura concluída: "${book.title}" 🎉`);
+      }
+
+      saveToStorage();
+      render();
+    }
+
+    function changeStatus(bookId, newStatus) {
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+      book.status = newStatus;
+      if (newStatus === "concluido" && !book.finishedDate) {
+        book.finishedDate = todayISO();
+      }
+      saveToStorage();
+      render();
+    }
+
+    function deleteBook(bookId) {
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+      openModal({
+        title: "Excluir livro",
+        message: `Tem certeza que deseja excluir "${book.title}" da sua estante?`,
+        confirmLabel: "Sim, excluir",
+        onConfirm: () => {
+          books = books.filter(b => b.id !== bookId);
+          saveToStorage();
+          render();
+          showToast("Livro excluído.");
+        }
+      });
+    }
+
+    function addNote(bookId) {
+      const input = document.getElementById(`note-input-${bookId}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const book = books.find(b => b.id === bookId);
+      book.notes.unshift({
+        id: Date.now(),
+        page: book.currentPage,
+        text
+      });
+      input.value = "";
+      saveToStorage();
+      render();
+      showToast("Nota adicionada!");
+    }
+
+    function deleteNote(bookId, noteId) {
+      const book = books.find(b => b.id === bookId);
+      book.notes = book.notes.filter(n => n.id !== noteId);
+      saveToStorage();
+      render();
+    }
+
+    function updateTabsUI() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-filter") === currentFilter;
+        if (isActive) {
+          btn.className = "tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer btn-soft-secondary";
+          btn.style.borderColor = "var(--accent-secondary)";
+        } else {
+          btn.className = "tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer btn-outline";
+          btn.style.borderColor = "var(--border-color)";
+        }
+      });
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      updateTabsUI();
+      render();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const listBtn = document.getElementById("btnViewList");
+      const shelfBtn = document.getElementById("btnViewShelf");
+      if (mode === "list") {
+        listBtn.className = "btn-soft-secondary font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer";
+        shelfBtn.className = "btn-outline font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer";
+      } else {
+        shelfBtn.className = "btn-soft-secondary font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer";
+        listBtn.className = "btn-outline font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer";
+      }
+      render();
+    }
+
+    function editAnnualGoal() {
+      openModal({
+        title: "Meta Anual de Leitura",
+        message: "Quantos livros você deseja concluir neste ano?",
+        showInput: true,
+        defaultValue: annualGoal,
+        confirmLabel: "Salvar Meta",
+        onConfirm: (val) => {
+          const parsed = parseInt(val, 10);
+          if (parsed && parsed > 0) {
+            annualGoal = parsed;
+            localStorage.setItem(GOAL_KEY, annualGoal.toString());
+            render();
+            showToast(`Meta anual atualizada para ${annualGoal} livros!`);
+          }
+        }
+      });
+    }
+
+    function exportBackup() {
+      const payload = {
+        annualGoal,
+        theme: currentTheme,
+        companion: activeCompanion,
+        books
+      };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+      const a = document.createElement("a");
+      a.href = dataStr;
+      a.download = `enchin-reading-backup-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("Backup JSON exportado!");
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            books = imported;
+          } else if (imported && Array.isArray(imported.books)) {
+            books = imported.books;
+            if (imported.annualGoal) {
+              annualGoal = imported.annualGoal;
+              localStorage.setItem(GOAL_KEY, annualGoal.toString());
+            }
+            if (imported.companion && ENCHIN_CHARACTERS[imported.companion]) {
+              activeCompanion = imported.companion;
+              localStorage.setItem(COMPANION_KEY, activeCompanion);
+            }
+            if (imported.theme === "vampire" || imported.theme === "cute") {
+              applyTheme(imported.theme);
+            }
+          } else {
+            showToast("Arquivo JSON inválido.");
+            return;
+          }
+          saveToStorage();
+          renderCompanionBar();
+          render();
+          showToast("Backup restaurado com sucesso!");
+        } catch {
+          showToast("Erro ao ler o arquivo JSON.");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    /* ==========================================================================
+       RENDERIZAÇÃO PRINCIPAL
+       ========================================================================== */
+    function renderAnnualGoalAndStats() {
+      const currentYear = new Date().getFullYear().toString();
+      const doneThisYear = books.filter(b =>
+        b.status === "concluido" && (!b.finishedDate || b.finishedDate.startsWith(currentYear))
+      ).length;
+      const goalPct = Math.min(100, Math.round((doneThisYear / annualGoal) * 100));
+      const isVamp = currentTheme === "vampire";
+
+      document.getElementById("annualGoalCard").innerHTML = `
+        <div class="flex-1 min-w-0">
+          <div class="flex justify-between items-center text-xs sm:text-sm mb-1.5">
+            <span>${isVamp ? "🩸" : "🎯"} <strong class="theme-text-primary">Meta Anual (${currentYear}):</strong> ${doneThisYear} de ${annualGoal} livros concluídos</span>
+            <strong class="theme-text-primary">${goalPct}%</strong>
+          </div>
+          <div class="w-full h-2.5 progress-track rounded-full overflow-hidden">
+            <div class="h-full progress-fill rounded-full transition-all duration-300" style="width: ${goalPct}%"></div>
+          </div>
+        </div>
+        <button type="button" onclick="editAnnualGoal()" class="self-start sm:self-auto btn-soft-primary font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition cursor-pointer shrink-0">
+          Alterar Meta
+        </button>
+      `;
+
+      const reading = books.filter(b => b.status === "lendo").length;
+      const queue = books.filter(b => b.status === "fila").length;
+      const pagesRead = books.reduce((sum, b) => (b.unitType !== "capítulos" ? sum + (b.currentPage || 0) : sum), 0);
+      const totalMinutes = books.reduce((sum, b) => sum + (b.minutesRead || 0), 0);
+
+      document.getElementById("statsStrip").innerHTML = `
+        <div class="theme-surface border rounded-2xl p-3.5">
+          <span class="block text-xs theme-text-muted">Lendo Agora</span>
+          <strong class="text-xl font-extrabold theme-text-primary">${reading}</strong>
+        </div>
+        <div class="theme-surface border rounded-2xl p-3.5">
+          <span class="block text-xs theme-text-muted">Na Fila</span>
+          <strong class="text-xl font-extrabold theme-text-secondary">${queue}</strong>
+        </div>
+        <div class="theme-surface border rounded-2xl p-3.5">
+          <span class="block text-xs theme-text-muted">Páginas Lidas</span>
+          <strong class="text-xl font-extrabold theme-text-primary">${pagesRead}</strong>
+        </div>
+        <div class="theme-surface border rounded-2xl p-3.5">
+          <span class="block text-xs theme-text-muted">Tempo Total Lido</span>
+          <strong class="text-xl font-extrabold theme-text-secondary">${formatDuration(totalMinutes)}</strong>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateTabsUI();
+      renderAnnualGoalAndStats();
+      const container = document.getElementById("booksContainer");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const isVamp = currentTheme === "vampire";
+
+      const filtered = books.filter(b => {
+        const mascotObj = ENCHIN_CHARACTERS[b.mascot] || ENCHIN_CHARACTERS.wonchu;
+        const matchesTab = currentFilter === "todos" || b.status === currentFilter;
+        const matchesQuery = !query ||
+          b.title.toLowerCase().includes(query) ||
+          (b.author && b.author.toLowerCase().includes(query)) ||
+          (b.tag && b.tag.toLowerCase().includes(query)) ||
+          mascotObj.name.toLowerCase().includes(query) ||
+          mascotObj.member.toLowerCase().includes(query);
+        return matchesTab && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="theme-surface border rounded-2xl p-10 text-center theme-text-muted">
+            <div class="w-16 h-16 mx-auto mb-3">${getEnchinSVG(activeCompanion, isVamp)}</div>
+            <p class="text-base font-bold theme-text-primary">
+              ${isVamp ? "Nenhum livro nas sombras ainda 🦇" : "Nenhum livro encontrado por aqui 🌸"}
+            </p>
+            <p class="text-xs sm:text-sm mt-1.5">
+              Clique em <strong>+ Novo Livro</strong> para adicionar uma leitura com capa, mascote ENCHIN e cronograma automático.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      // Modo Estante (Grade de Capas)
+      if (viewMode === "shelf") {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4">
+            ${filtered.map(book => {
+              const pct = Math.min(100, Math.round((book.currentPage / book.totalPages) * 100));
+              const starsStr = book.rating ? "★".repeat(book.rating) + "☆".repeat(5 - book.rating) : "";
+              const mascot = ENCHIN_CHARACTERS[book.mascot] || ENCHIN_CHARACTERS.wonchu;
+
+              return `
+                <div onclick="setViewMode('list')" class="theme-surface border rounded-2xl p-3 flex flex-col items-center text-center cursor-pointer hover:-translate-y-1 transition relative">
+                  <!-- Selo do Mascote ENCHIN no canto da capa -->
+                  <div class="absolute top-2 right-2 w-8 h-8 rounded-full theme-surface-alt border p-0.5 shadow-xs z-10" title="${mascot.name}">
+                    ${getEnchinSVG(mascot.id, isVamp)}
+                  </div>
+
+                  ${book.cover
+                    ? `<img src="${escapeHTML(book.cover)}" alt="${escapeHTML(book.title)}" class="w-28 h-40 sm:w-32 sm:h-44 rounded-xl object-cover border mb-2.5" style="border-color: var(--border-color);" onerror="this.style.display='none'" />`
+                    : `<div class="w-28 h-40 sm:w-32 sm:h-44 rounded-xl btn-soft-primary border flex items-center justify-center p-2.5 font-bold text-xs sm:text-sm mb-2.5" style="border-color: var(--border-color);">${escapeHTML(book.title)}</div>`
+                  }
+                  <div class="text-xs sm:text-sm font-bold theme-text-primary line-clamp-2 mb-1">
+                    ${escapeHTML(book.title)}
+                  </div>
+                  <div class="text-[11px] theme-text-muted mb-1.5 truncate w-full">
+                    ${escapeHTML(book.author || book.format)}
+                  </div>
+                  ${starsStr ? `<div style="color: var(--star-active);" class="text-xs mb-1">${starsStr}</div>` : ""}
+                  <div class="w-full h-2 progress-track rounded-full overflow-hidden mt-auto">
+                    <div class="h-full progress-fill rounded-full" style="width: ${pct}%"></div>
+                  </div>
+                  <span class="text-[11px] theme-text-secondary font-semibold mt-1">
+                    ${pct}% (${book.currentPage}/${book.totalPages})
+                  </span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      // Modo Lista Detalhada
+      const today = todayISO();
+      container.innerHTML = `<div class="space-y-4">` + filtered.map(book => {
+        const unit = book.unitType === "capítulos" ? "caps" : "págs";
+        const pct = Math.min(100, Math.round((book.currentPage / book.totalPages) * 100));
+        const remaining = Math.max(0, book.totalPages - book.currentPage);
+        const nextGoal = book.schedule.find(s => !s.done && s.date >= today) || book.schedule.find(s => !s.done);
+        const isSchedOpen = !!expandedSchedules[book.id];
+        const isNotesOpen = !!expandedNotes[book.id];
+        const mascot = ENCHIN_CHARACTERS[book.mascot] || ENCHIN_CHARACTERS.wonchu;
+
+        let speedInfo = "Registre seu tempo lido para estimar quanto falta";
+        if (book.minutesRead > 0 && book.currentPage > 0) {
+          const pagesPerHour = book.currentPage / (book.minutesRead / 60);
+          const estMinutesLeft = (remaining / pagesPerHour) * 60;
+          speedInfo = `Ritmo: <strong>${pagesPerHour.toFixed(1)} ${unit}/h</strong> • Falta aprox. <strong>${formatDuration(estMinutesLeft)}</strong>`;
+        }
+
+        return `
+          <article class="theme-surface border rounded-2xl p-4 sm:p-5">
+            <!-- Cabeçalho do Livro com Capa e Selo ENCHIN -->
+            <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 items-start">
+              <div class="relative shrink-0">
+                ${book.cover
+                  ? `<img src="${escapeHTML(book.cover)}" alt="${escapeHTML(book.title)}" class="w-20 h-28 sm:w-22 sm:h-32 rounded-xl object-cover border" style="border-color: var(--border-color);" onerror="this.style.display='none'" />`
+                  : `<div class="w-20 h-28 sm:w-22 sm:h-32 rounded-xl btn-soft-primary border flex items-center justify-center text-center p-2 font-bold text-xs" style="border-color: var(--border-color);">${escapeHTML(book.title)}</div>`
+                }
+                <div class="absolute -bottom-2 -right-2 w-9 h-9 rounded-full theme-surface border p-0.5 shadow-sm" title="Mascote: ${mascot.name}">
+                  ${getEnchinSVG(mascot.id, isVamp)}
+                </div>
+              </div>
+
+              <div class="flex-1 min-w-0 w-full">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 mb-2">
+                  <div class="min-w-0">
+                    <h2 class="text-base sm:text-lg font-bold theme-text-primary break-words">
+                      ${escapeHTML(book.title)}
+                    </h2>
+                    <p class="text-xs sm:text-sm theme-text-muted">
+                      ${book.author ? escapeHTML(book.author) + " • " : ""}${escapeHTML(book.format)} • ${book.totalPages} ${unit}
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                      <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold btn-soft-secondary">
+                        🐾 ${mascot.name}
+                      </span>
+                      ${book.tag ? `<span class="text-xs px-2.5 py-0.5 rounded-full font-semibold btn-soft-primary">🏷️ ${escapeHTML(book.tag)}</span>` : ""}
+                      <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold btn-soft-secondary">📅 Previsão: ${formatDateBR(book.endDate)}</span>
+                      <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold btn-soft-primary">${remaining} ${unit} restantes</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <select onchange="changeStatus('${book.id}', this.value)" class="theme-input px-2.5 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer">
+                      <option value="lendo" ${book.status === "lendo" ? "selected" : ""}>📖 Lendo</option>
+                      <option value="fila" ${book.status === "fila" ? "selected" : ""}>📚 Na fila</option>
+                      <option value="concluido" ${book.status === "concluido" ? "selected" : ""}>✅ Concluído</option>
+                      <option value="pausado" ${book.status === "pausado" ? "selected" : ""}>⏸️ Pausado / DNF</option>
+                    </select>
+                    <button type="button" onclick="openForm('${book.id}')" class="btn-outline p-2 rounded-xl text-xs cursor-pointer" title="Editar livro">✏️</button>
+                    <button type="button" onclick="deleteBook('${book.id}')" class="btn-outline p-2 rounded-xl text-xs cursor-pointer" title="Excluir livro">🗑️</button>
+                  </div>
+                </div>
+
+                <!-- Barra de Progresso -->
+                <div class="mt-2.5">
+                  <div class="flex justify-between text-xs theme-text-muted mb-1">
+                    <span>Atual: <strong style="color: var(--text-main);">${book.currentPage}</strong> de ${book.totalPages} ${unit}</span>
+                    <strong class="theme-text-secondary">${pct}% concluído</strong>
+                  </div>
+                  <div class="w-full h-2.5 progress-track rounded-full overflow-hidden">
+                    <div class="h-full progress-fill rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Meta de Hoje / Próxima Meta -->
+            ${nextGoal && book.status !== "concluido" ? `
+              <div class="theme-surface-soft border border-dashed rounded-xl p-3 mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="text-xs sm:text-sm">
+                  <span>Meta ${nextGoal.date === today ? "de Hoje" : "Próxima (" + formatDateBR(nextGoal.date) + ")"}:</span>
+                  <strong class="theme-text-secondary"> ler ${nextGoal.pages} ${unit} (até ${nextGoal.toPage})</strong>
+                </div>
+                <button type="button" onclick="updateProgress('${book.id}', ${nextGoal.toPage})" class="w-full sm:w-auto btn-secondary font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition cursor-pointer shrink-0">
+                  Concluir Meta (+${nextGoal.pages})
+                </button>
+              </div>
+            ` : ""}
+
+            <!-- Registro Manual de Tempo Lido -->
+            <div class="theme-surface-alt border rounded-xl p-3 mt-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-xs sm:text-sm">
+              <div>
+                ⏱️ Tempo lido: <strong>${formatDuration(book.minutesRead || 0)}</strong>
+                <span class="theme-text-muted block sm:inline sm:ml-2">(${speedInfo})</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <input type="number" id="add-h-${book.id}" min="0" placeholder="0" class="theme-input w-16 px-2 py-1.5 rounded-lg border text-xs" />
+                <span class="text-xs theme-text-muted">h</span>
+                <input type="number" id="add-m-${book.id}" min="0" max="59" placeholder="30" class="theme-input w-16 px-2 py-1.5 rounded-lg border text-xs" />
+                <span class="text-xs theme-text-muted">min</span>
+                <button type="button" onclick="addReadingTime('${book.id}')" class="btn-soft-primary font-semibold text-xs px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  + Somar
+                </button>
+                ${book.minutesRead > 0 ? `<button type="button" onclick="resetReadingTime('${book.id}')" class="btn-outline text-xs px-2 py-1.5 rounded-lg cursor-pointer" title="Zerar tempo">↺</button>` : ""}
+              </div>
+            </div>
+
+            <!-- Controles Rápidos -->
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+              <label for="page-input-${book.id}" class="text-xs theme-text-muted">Onde parei:</label>
+              <input type="number" id="page-input-${book.id}" min="0" max="${book.totalPages}" value="${book.currentPage}" class="theme-input w-20 px-2.5 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold" />
+              <button type="button" onclick="updateProgress('${book.id}', document.getElementById('page-input-${book.id}').value)" class="btn-soft-primary font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition cursor-pointer">
+                Recalcular
+              </button>
+              <button type="button" onclick="expandedSchedules['${book.id}'] = !expandedSchedules['${book.id}']; render();" class="btn-soft-secondary font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition cursor-pointer">
+                ${isSchedOpen ? "Ocultar Dias" : `Cronograma (${book.schedule.length} dias)`}
+              </button>
+              <button type="button" onclick="expandedNotes['${book.id}'] = !expandedNotes['${book.id}']; render();" class="btn-outline font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition cursor-pointer">
+                📝 Notas (${book.notes.length})
+              </button>
+            </div>
+
+            <!-- Avaliação em Estrelas e Resenha Final (quando concluído) -->
+            ${book.status === "concluido" ? `
+              <div class="theme-surface-alt border rounded-xl p-3.5 mt-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <strong class="text-xs sm:text-sm theme-text-primary">Sua Avaliação:</strong>
+                    <div class="inline-flex gap-1 text-xl cursor-pointer select-none">
+                      ${[1, 2, 3, 4, 5].map(n => `
+                        <span onclick="setRating('${book.id}', ${n})" style="color: ${book.rating >= n ? "var(--star-active)" : "var(--star-inactive)"};">★</span>
+                      `).join("")}
+                    </div>
+                  </div>
+                  <span class="text-xs theme-text-muted">Concluído em ${formatDateBR(book.finishedDate || today)}</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="review-text-${book.id}" value="${escapeHTML(book.review || "")}" placeholder="Escreva sua resenha final ou o que achou do final..." class="theme-input flex-1 px-3 py-2 rounded-xl border text-xs sm:text-sm" />
+                  <button type="button" onclick="saveReview('${book.id}')" class="btn-secondary font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition cursor-pointer shrink-0">
+                    Salvar
+                  </button>
+                </div>
+              </div>
+            ` : ""}
+
+            <!-- Cronograma Dia a Dia -->
+            ${isSchedOpen ? `
+              <div class="mt-3.5 pt-3.5 border-t space-y-2 max-h-80 overflow-y-auto custom-scroll pr-1" style="border-color: var(--border-color);">
+                ${book.schedule.length === 0
+                  ? `<p class="text-xs sm:text-sm theme-text-muted">Leitura concluída! 🎉</p>`
+                  : book.schedule.map((day, idx) => `
+                    <label class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border cursor-pointer select-none ${day.done ? "theme-surface-soft opacity-85" : "theme-surface-alt"} ${isWeekend(day.date) ? "border-l-4" : ""}" style="${isWeekend(day.date) ? "border-left-color: var(--accent-primary);" : ""}">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" ${day.done ? "checked" : ""} onchange="toggleDayCheck('${book.id}', ${idx})" class="w-5 h-5 cursor-pointer shrink-0" style="accent-color: var(--accent-secondary);" />
+                        <div class="text-xs sm:text-sm truncate">
+                          <strong>${formatDateBR(day.date)} (${getDayName(day.date)})</strong>
+                          <span class="theme-text-muted ml-1.5">De ${day.fromPage} até ${day.toPage}</span>
+                        </div>
+                      </div>
+                      <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold shrink-0 ${isWeekend(day.date) ? "btn-soft-primary" : "btn-soft-secondary"}">
+                        ${day.pages} ${unit}
+                      </span>
+                    </label>
+                  `).join("")
+                }
+              </div>
+            ` : ""}
+
+            <!-- Notas Rápidas -->
+            ${isNotesOpen ? `
+              <div class="mt-3.5 pt-3.5 border-t" style="border-color: var(--border-color);">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="note-input-${book.id}" placeholder="Anotar citação, teoria ou detalhe..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addNote('${book.id}');}" class="theme-input flex-1 px-3 py-2 rounded-xl border text-xs sm:text-sm" />
+                  <button type="button" onclick="addNote('${book.id}')" class="btn-primary font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition cursor-pointer shrink-0">
+                    Salvar
+                  </button>
+                </div>
+                ${book.notes.length > 0 ? `
+                  <ul class="mt-2.5 space-y-1.5">
+                    ${book.notes.map(n => `
+                      <li class="theme-surface-alt border-l-4 px-3 py-2 rounded-lg text-xs sm:text-sm flex justify-between items-start gap-2" style="border-left-color: var(--accent-primary);">
+                        <span class="break-words"><strong>[${unit === "caps" ? "Cap." : "Pág."} ${n.page}]</strong> ${escapeHTML(n.text)}</span>
+                        <button type="button" onclick="deleteNote('${book.id}', ${n.id})" class="btn-outline text-xs px-2 py-0.5 rounded-md cursor-pointer shrink-0">x</button>
+                      </li>
+                    `).join("")}
+                  </ul>
+                ` : ""}
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    window.onload = function () {
+      loadInitialData();
+      applyTheme(currentTheme);
+    };
+  </script>
+</body>
+</html>
